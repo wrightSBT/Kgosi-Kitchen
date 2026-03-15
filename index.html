@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ═══════════════════════════════════════════════
+       SEO META TAGS — This is how Google finds you
+       Replace with real business info for each client
+  ════════════════════════════════════════════════ -->
+  <title>Kgosi Kitchen | Home-Cooked Meals in Gaborone</title>
+  <meta name="description" content="Authentic Botswana home-cooked meals delivered or ready for pickup in Gaborone. Order via WhatsApp. Fresh daily. Seswaa, morogo, bogobe and more." />
+  <meta name="keywords" content="food delivery Gaborone, home cooked meals Gaborone, Botswana food, seswaa, catering Gaborone" />
+  <meta name="author" content="Kgosi Kitchen" />
+
+  <!-- Open Graph (how it looks when shared on Facebook/WhatsApp) -->
+  <meta property="og:title" content="Kgosi Kitchen | Home-Cooked Meals in Gaborone" />
+  <meta property="og:description" content="Fresh Botswana meals, ready daily. Order on WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kgosikitchen.netlify.app" />
+
+  <!-- Fonts from Google Fonts — free, fast, beautiful -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Kgosi<span>Kitchen</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#about">About</a></li>
+        <!-- ✅ WhatsApp click-to-chat link — no API needed, just a URL -->
+        <!-- Change 267XXXXXXXX to the client's WhatsApp number -->
+        <li><a href="https://wa.me/26778416584?text=Hi%20Kgosi%20Kitchen%2C%20I%27d%20like%20to%20place%20an%20order%20please!" class="nav-cta" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Order Now</a></li>
+      </ul>
+      <div class="nav-hamburger" id="hamburger" onclick="toggleNav()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════
+       HERO SECTION
+  ════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left: Text -->
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <div class="hero-eyebrow-line"></div>
+            <span class="hero-eyebrow-text">Gaborone's Favourite Home Kitchen</span>
+          </div>
+
+          <h1>Real Food,<br><em>Real Flavour,</em><br>Ready Today.</h1>
+
+          <p class="hero-desc">
+            Authentic Botswana home-cooking made fresh every morning.
+            Seswaa, morogo, bogobe, and more — ready for pickup or
+            delivery across Gaborone. Order in one WhatsApp message.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://wa.me/26778416584?text=Hi%20Kgosi%20Kitchen%2C%20I%27d%20like%20to%20see%20today%27s%20menu%20please!"
+              class="btn btn-whatsapp"
+              target="_blank"
+              rel="noopener"
+            >
+              <!-- WhatsApp SVG icon — no external icon library needed -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Order on WhatsApp
+            </a>
+            <a href="#menu" class="btn btn-outline">View Today's Menu ↓</a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="hero-trust-avatars">
+              <div class="hero-trust-avatar">T</div>
+              <div class="hero-trust-avatar" style="background:#8B3E18">M</div>
+              <div class="hero-trust-avatar" style="background:#2D5016">K</div>
+              <div class="hero-trust-avatar" style="background:#5C4A35">B</div>
+            </div>
+            <div class="hero-trust-text">
+              <strong>200+ happy customers</strong>
+              Order daily from across Gaborone
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual placeholder (client replaces with real food photo) -->
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="burger_hero.jpg" alt="Kgosi Kitchen">
+          </div>
+          <div class="hero-badge">
+            <div class="hero-badge-number">Daily</div>
+            <div class="hero-badge-label">Fresh meals, made every morning</div>
+          </div>
+          <div class="hero-badge-2">
+            <div class="dot"></div>
+            <span>Open Now</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       TRUST BAR
+  ════════════════════════════════════ -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Made fresh daily
+      </div>
+      <div class="trust-item">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Delivery across Gaborone
+      </div>
+      <div class="trust-item">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order in one message
+      </div>
+      <div class="trust-item">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+        100% home-cooked
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════
+       MENU SECTION
+  ════════════════════════════════════ -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="menu-header">
+        <span class="tag">Today's Menu</span>
+        <h2>What's Cooking Today</h2>
+        <p>All meals are prepared fresh every morning. Order by 10am for lunch, or 2pm for dinner delivery.</p>
+      </div>
+
+      <!-- Tab filter — pure HTML/JS, no library needed -->
+      <div class="menu-tabs">
+        <button class="menu-tab active" onclick="filterMenu('all', this)">All</button>
+        <button class="menu-tab" onclick="filterMenu('main', this)">Main Meals</button>
+        <button class="menu-tab" onclick="filterMenu('sides', this)">Sides</button>
+        <button class="menu-tab" onclick="filterMenu('specials', this)">Weekly Specials</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+
+        <!-- MENU CARDS — add/remove for each client -->
+        <div class="menu-card" data-category="main">
+          <div class="menu-card-img"><img src="seswaa_dish.jpg" alt="Seswaa" loading="lazy"></div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Seswaa</div>
+            <p class="menu-card-desc">Slow-cooked pulled beef, pounded to perfection. Served with bogobe and a side of morogo. The real Botswana experience.</p>
+            <div class="menu-card-footer">
+              <div class="menu-price">P55 <span>/ portion</span></div>
+              <a href="https://wa.me/26778416584?text=Hi%2C%20I%27d%20like%20to%20order%20Seswaa%20please!" class="menu-order-btn" target="_blank" rel="noopener">Order →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="main">
+          <div class="menu-card-img"><img src="morogo_pap_dish.jpg" alt="Morogo & Pap"></div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Morogo & Pap</div>
+            <p class="menu-card-desc">Wild spinach cooked in tomato and onion, served with soft pap. Simple, wholesome, and satisfying.</p>
+            <div class="menu-card-footer">
+              <div class="menu-price">P35 <span>/ portion</span></div>
+              <a href="https://wa.me/26778416584?text=Hi%2C%20I%27d%20like%20to%20order%20Morogo%20%26%20Pap%20please!" class="menu-order-btn" target="_blank" rel="noopener">Order →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="specials">
+          <div class="menu-card-img"><img src="chicken_stew.jpg" alt="Chicken Stew"></div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Chicken Stew <span style="font-size:11px;background:var(--clay);color:#fff;padding:2px 8px;border-radius:2px;font-weight:600;vertical-align:middle">TODAY</span></div>
+            <p class="menu-card-desc">Tender chicken in a rich tomato and herb gravy. Wednesday special — only 20 portions available.</p>
+            <div class="menu-card-footer">
+              <div class="menu-price">P50 <span>/ portion</span></div>
+              <a href="https://wa.me/26778416584?text=Hi%2C%20I%27d%20like%20to%20order%20the%20Wednesday%20Chicken%20Stew%20special%20please!" class="menu-order-btn" target="_blank" rel="noopener">Order →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="sides">
+          <div class="menu-card-img"><img src="bogobe_jwa_lerotse.jpg" alt="Bogobe jwa Lerotse"></div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Bogobe jwa Sorghum</div>
+            <p class="menu-card-desc">Traditional sorghum porridge, thick and filling. Perfect with any main meal or enjoyed on its own with milk.</p>
+            <div class="menu-card-footer">
+              <div class="menu-price">P20 <span>/ portion</span></div>
+              <a href="https://wa.me/26778416584?text=Hi%2C%20I%27d%20like%20to%20order%20Bogobe%20jwa%20Sorghum%20please!" class="menu-order-btn" target="_blank" rel="noopener">Order →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="main">
+          <div class="menu-card-img"><img src="lamb_chops.jpg" alt="Lamb Chops"></div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Lamb Chops</div>
+            <p class="menu-card-desc">Grilled Kalahari lamb chops, seasoned with local herbs. Served with roasted vegetables and pap.</p>
+            <div class="menu-card-footer">
+              <div class="menu-price">P75 <span>/ portion</span></div>
+              <a href="https://wa.me/26778416584?text=Hi%2C%20I%27d%20like%20to%20order%20Lamb%20Chops%20please!" class="menu-order-btn" target="_blank" rel="noopener">Order →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="sides">
+          <div class="menu-card-img"><img src="chakalaka.jpg" alt="Beans & Chakalaka"></div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Beans & Chakalaka</div>
+            <p class="menu-card-desc">Slow-cooked bean stew with spiced vegetable chakalaka relish. Vegetarian and packed with flavour.</p>
+            <div class="menu-card-footer">
+              <div class="menu-price">P30 <span>/ portion</span></div>
+                <a href="https://wa.me/26778416584?text=Hi%2C%20I%27d%20like%20to%20order%20Beans%20%26%20Chakalaka%20please!" class="menu-order-btn" target="_blank" rel="noopener">Order →</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /menu-grid -->
+
+      <!-- Full menu CTA -->
+      <div style="text-align:center;margin-top:40px;">
+        <p style="font-size:14px;color:var(--ink-soft);margin-bottom:16px;">Don't see what you're looking for? Message us — we take special requests.</p>
+        <a
+          href="https://wa.me/26778416584?text=Hi%20Kgosi%20Kitchen%2C%20I%27d%20like%20to%20ask%20about%20a%20special%20order%20please!"
+          class="btn btn-outline"
+          target="_blank"
+          rel="noopener"
+        >Ask about special orders →</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       HOW IT WORKS
+  ════════════════════════════════════ -->
+  <section class="section section--sand" id="how">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px;">
+        <span class="tag">Simple Process</span>
+        <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-0.02em;">Order in 3 Steps</h2>
+        <p style="color:var(--ink-soft);max-width:400px;margin:12px auto 0;">No app to download. No account to create. Just one WhatsApp message.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+          <h3>Browse the Menu</h3>
+          <p>Check today's menu right here on this page. We update it every morning by 7am.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-icon"><i class="fa-solid fa-message"></i></div>
+          <h3>Message on WhatsApp</h3>
+          <p>Tap any "Order" button or message us directly on WhatsApp. Tell us what you want and where to deliver.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-icon"><i class="fa-solid fa-utensils"></i></div>
+          <h3>Eat Well</h3>
+          <p>We confirm your order, prepare it fresh, and deliver to you — or have it ready for pickup at our kitchen.</p>
+        </div>
+      </div>
+
+      <!-- Scarcity + urgency block -->
+      <div style="margin-top:48px;background:var(--ink);border-radius:8px;padding:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+        <div>
+          <p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--clay-light);font-weight:600;margin-bottom:6px;"><i class="fa-solid fa-alarm-clock"></i> Order Deadline</p>
+          <p style="font-size:20px;font-weight:600;color:var(--cream);">10am for lunch &nbsp;·&nbsp; 2pm for dinner</p>
+          <p style="font-size:13px;color:rgba(250,246,240,0.5);margin-top:4px;">We prepare limited portions daily — early orders are prioritised.</p>
+        </div>
+        <a
+                href="https://wa.me/26778416584?text=Hi%20Kgosi%20Kitchen%2C%20I%27d%20like%20to%20place%20an%20order%20please!"
+          class="btn btn-whatsapp"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       ABOUT SECTION
+  ════════════════════════════════════ -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-frame">
+          <div class="about-img-placeholder"><img src="chef-cooking-kitchen.jpg" alt="Chef & Kitchen" loading="lazy"></div>
+          <div class="about-accent"></div>
+        </div>
+        <div>
+          <span class="tag">Our Story</span>
+          <h2>Cooking the way<br><em>Mma used to cook.</em></h2>
+          <p>Kgosi Kitchen started in a small kitchen in Tlokweng with one goal: bring the taste of a proper home-cooked Botswana meal to people who don't have time to cook — but refuse to eat badly.</p>
+          <p>Every meal is made from scratch, using the same recipes passed down through three generations. No shortcuts. No preservatives. Just real ingredients, real care, and real flavour.</p>
+          <div class="about-values">
+            <div class="about-value">
+              <div class="about-value-icon"><i class="fa-brands fa-pagelines"></i></div>
+              <div class="about-value-text">
+                <h4>Fresh Every Day</h4>
+                <p>We cook once a day, in the morning. If it's not sold, it's not reheated the next day.</p>
+              </div>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon"><i class="fa-solid fa-handshake"></i></div>
+              <div class="about-value-text">
+                <h4>Community First</h4>
+                <p>We source ingredients from local suppliers and market vendors across Gaborone.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       TESTIMONIALS
+  ════════════════════════════════════ -->
+  <section class="section section--alt">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px;">
+        <span class="tag tag--light">What People Say</span>
+        <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-0.02em;color:var(--cream);">Our Customers Don't Lie</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I order seswaa every Wednesday. My colleagues at work are always jealous of my lunch. The food genuinely tastes like my grandmother's cooking."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">TM</div>
+            <div>
+              <div class="testimonial-name">Thabo Moagi</div>
+              <div class="testimonial-role">Orders weekly · Gaborone CBD</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Used them for our office lunch. 15 people, different orders, all delivered on time and still hot. Will definitely use again for our next event."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">KD</div>
+            <div>
+              <div class="testimonial-name">Kefilwe Dube</div>
+              <div class="testimonial-role">Office Manager · Fairgrounds</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I moved to Gaborone from Maun and was missing proper Botswana food. Kgosi Kitchen saved me. The morogo and pap is exactly how we make it back home."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">BP</div>
+            <div>
+              <div class="testimonial-name">Bontle Pule</div>
+              <div class="testimonial-role">Regular customer · Phakalane</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       CTA SECTION
+  ════════════════════════════════════ -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Hungry? Let's fix that.</h2>
+      <p>Order on WhatsApp in under 60 seconds. Fresh meals, delivered across Gaborone — or ready for pickup at our kitchen.</p>
+      <div class="cta-actions">
+        <a
+          href="https://wa.me/26778416584?text=Hi%20Kgosi%20Kitchen%2C%20I%27d%20like%20to%20order%20please!%20What%27s%20available%20today%3F"
+          class="btn btn-white"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#2D5016"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order on WhatsApp Now
+        </a>
+        <a href="#menu" class="btn btn-ghost">See Today's Menu</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">KgosiKitchen</div>
+          <p class="footer-brand-desc">Authentic Botswana home-cooked meals, made fresh daily and delivered across Gaborone. Order any time on WhatsApp.</p>
+          <a
+            href="https://wa.me/26778416584?text=Hi%20Kgosi%20Kitchen!"
+            class="footer-whatsapp"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            +267 78 416 584
+          </a>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#menu">Today's Menu</a></li>
+            <li><a href="#how">How to Order</a></li>
+            <li><a href="#about">Our Story</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hours</h4>
+          <ul class="footer-links">
+            <li><a>Mon – Fri: 7am – 7pm</a></li>
+            <li><a>Saturday: 8am – 4pm</a></li>
+            <li><a>Sunday: Closed</a></li>
+          </ul>
+          <div style="margin-top:20px;">
+            <h4>Location</h4>
+            <p style="font-size:13px;margin-top:8px;">Tlokweng, Gaborone<br><span style="color:rgba(250,246,240,0.4)">Exact address sent on order confirmation</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Kgosi Kitchen. All rights reserved.</span>
+        <span class="footer-credit">Website by <a href="#">TWS Digital</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
