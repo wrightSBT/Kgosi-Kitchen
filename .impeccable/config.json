@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T07:56:29.466Z",
+        "reason": "agent: large display-font statement copied from the Tapoo reference the user supplied; line-height raised to 1.3"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T07:56:29.875Z",
+        "reason": "agent: cream/brown/yellow palette taken from the user's Tapoo reference"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T07:56:30.346Z",
+        "reason": "agent: ribbon marquee is in the user's reference; disabled under prefers-reduced-motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T07:56:30.775Z",
+        "reason": "agent: ribbon is a full-bleed band whose items carry their own vertical padding; false positive"
+      }
+    ]
+  }
+}
