@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: Kgosi Kitchen — TWS Digital</title>
+  <meta name="description" content="How TWS Digital designed a WhatsApp-first food ordering funnel for a Gaborone home kitchen, replacing a cluttered Facebook presence with a clear, fast, mobile-first website." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --clay:       #C4622D;
+      --clay-light: #E8855A;
+      --clay-dark:  #8B3E18;
+      --cream:      #FAF6F0;
+      --ink:        #1A1208;
+      --ink-soft:   #5C4A35;
+      --sand:       #E8D5B7;
+      --green:      #2D5016;
+      --bg-alt:     #F2EBE0;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+    .container--wide { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--ink);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar-brand {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .topbar-brand span { color: var(--clay-light); }
+    .topbar-link {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.2s;
+    }
+    .topbar-link:hover { color: var(--clay-light); }
+
+    /* ── HERO ── */
+    .case-hero {
+      background: var(--ink);
+      padding: 72px 28px 64px;
+    }
+    .case-hero .container { display: flex; flex-direction: column; gap: 20px; }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .breadcrumb span { color: rgba(255,255,255,0.2); }
+    .breadcrumb a { color: rgba(255,255,255,0.45); transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--clay-light); }
+
+    .case-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clay-light);
+      background: rgba(196,98,45,0.18);
+      border-radius: 2px;
+      padding: 5px 12px;
+      width: fit-content;
+    }
+
+    .case-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 62px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .case-title em { font-style: italic; color: var(--clay-light); }
+
+    .case-subtitle {
+      font-size: 17px;
+      color: rgba(255,255,255,0.55);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .case-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .meta-value { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75); }
+
+    /* ── SPEC NOTICE ── */
+    .spec-notice {
+      background: rgba(196,98,45,0.12);
+      border: 1px solid rgba(196,98,45,0.25);
+      border-left: 3px solid var(--clay);
+      padding: 16px 20px;
+      border-radius: 0 4px 4px 0;
+      margin: 40px 0 0;
+    }
+    .spec-notice p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+    .spec-notice strong { color: var(--clay-light); }
+
+    /* ── RESULT STATS ── */
+    .result-strip {
+      background: var(--clay);
+      padding: 48px 28px;
+    }
+    .result-strip .container--wide {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .result-stat {
+      background: rgba(0,0,0,0.12);
+      padding: 32px 28px;
+      text-align: center;
+    }
+    .result-stat:first-child { border-radius: 4px 0 0 4px; }
+    .result-stat:last-child { border-radius: 0 4px 4px 0; }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+    /* ── SECTIONS ── */
+    .cs-section { padding: 64px 0; border-bottom: 1px solid var(--sand); }
+    .cs-section:last-of-type { border-bottom: none; }
+    .cs-section--alt { background: var(--bg-alt); }
+
+    .section-number {
+      font-family: var(--font-display);
+      font-size: 72px;
+      font-weight: 900;
+      color: rgba(196,98,45,0.08);
+      line-height: 1;
+      margin-bottom: -16px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      color: var(--ink);
+    }
+
+    /* Body text */
+    .cs-body { font-size: 16px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 20px; }
+    .cs-body strong { color: var(--ink); font-weight: 600; }
+
+    /* Info grid for Section 1 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 32px;
+    }
+    .info-cell {
+      background: #fff;
+      padding: 20px 22px;
+      border: 1px solid var(--sand);
+    }
+    .info-cell:first-child { border-radius: 4px 0 0 0; }
+    .info-cell:nth-child(2) { border-radius: 0 4px 0 0; }
+    .info-cell:nth-last-child(2) { border-radius: 0 0 0 4px; }
+    .info-cell:last-child { border-radius: 0 0 4px 0; }
+    .info-cell-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 6px;
+    }
+    .info-cell-value { font-size: 15px; color: var(--ink); font-weight: 500; line-height: 1.5; }
+
+    /* Problem blocks */
+    .problem-blocks { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .problem-block {
+      padding: 24px 24px 24px 20px;
+      border-left: 3px solid var(--sand);
+      background: #fff;
+      border-radius: 0 4px 4px 0;
+      transition: border-color 0.2s;
+    }
+    .problem-block.external { border-left-color: #EF4444; }
+    .problem-block.internal  { border-left-color: #F59E0B; }
+    .problem-block.philosophical { border-left-color: var(--clay); }
+    .problem-block-type {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .external .problem-block-type  { color: #EF4444; }
+    .internal .problem-block-type  { color: #D97706; }
+    .philosophical .problem-block-type { color: var(--clay); }
+    .problem-block p { font-size: 15px; color: var(--ink-soft); line-height: 1.75; }
+
+    /* Solution decisions */
+    .decision-list { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+    .decision {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .decision-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(196,98,45,0.10);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .decision-text h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .decision-text p { font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+
+    /* Tech stack pills */
+    .tech-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 2px;
+      background: rgba(196,98,45,0.08);
+      color: var(--clay-dark);
+      border: 1px solid rgba(196,98,45,0.2);
+    }
+
+    /* Results */
+    .result-blocks { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .result-block {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--sand);
+    }
+    .result-type {
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .result-content {
+      background: #fff;
+      padding: 20px 22px;
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+    .result-content strong { color: var(--ink); }
+
+    /* Testimonial */
+    .testimonial-block {
+      background: var(--ink);
+      border-radius: 6px;
+      padding: 40px;
+      margin-top: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-block::before {
+      content: '\201C';
+      font-family: var(--font-display);
+      font-size: 200px;
+      line-height: 0.8;
+      color: rgba(255,255,255,0.04);
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      pointer-events: none;
+    }
+    .testimonial-quote {
+      font-size: 17px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.8);
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 24px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      background: var(--clay);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-name { font-size: 14px; font-weight: 600; color: #fff; }
+    .author-role { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+    /* Lessons / takeaways */
+    .takeaways { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    .takeaway {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      background: #fff;
+      border-radius: 4px;
+      border: 1px solid var(--sand);
+    }
+    .takeaway-check {
+      width: 22px;
+      height: 22px;
+      background: var(--clay);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .takeaway-check svg { width: 11px; height: 11px; }
+    .takeaway p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+    .takeaway p strong { color: var(--ink); }
+
+    /* CTA footer */
+    .case-footer {
+      background: var(--clay-dark);
+      padding: 64px 28px;
+      text-align: center;
+    }
+    .case-footer h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .case-footer p { font-size: 16px; color: rgba(255,255,255,0.6); margin-bottom: 32px; max-width: 460px; margin-left: auto; margin-right: auto; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 3px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-white { background: #fff; color: var(--clay-dark); font-weight: 600; }
+    .btn-white:hover { background: var(--cream); transform: translateY(-2px); }
+
+    /* Divider */
+    .divider { height: 1px; background: var(--sand); margin: 0; }
+
+    @media (max-width: 640px) {
+      .case-meta { gap: 20px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-cell { border-radius: 0 !important; }
+      .result-strip .container--wide { grid-template-columns: 1fr; }
+      .result-stat { border-radius: 0 !important; }
+      .result-block { grid-template-columns: 80px 1fr; }
+      .testimonial-block { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-brand">TWS<span>Digital</span></div>
+    <a href="#" class="topbar-link">← Back to Portfolio</a>
+  </div>
+
+
+  <!-- CASE STUDY HERO -->
+  <header class="case-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="#">Portfolio</a>
+        <span>/</span>
+        <span>Kgosi Kitchen</span>
+      </div>
+
+      <div class="case-tag">
+        🍽️ Spec Project · Food &amp; Hospitality
+      </div>
+
+      <h1 class="case-title">
+        From Facebook<br>posts to a <em>funnel</em><br>that converts.
+      </h1>
+
+      <p class="case-subtitle">
+        Designing a WhatsApp-first food ordering website for a Gaborone
+        home kitchen — replacing a cluttered social media presence with
+        a clear, fast, mobile-first site customers can actually use.
+      </p>
+
+      <div class="case-meta">
+        <div class="meta-item">
+          <span class="meta-label">Business</span>
+          <span class="meta-value">Kgosi Kitchen (Spec)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Industry</span>
+          <span class="meta-value">Home Kitchen / Food Delivery</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Location</span>
+          <span class="meta-value">Gaborone, Botswana</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Build Time</span>
+          <span class="meta-value">1 day</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Type</span>
+          <span class="meta-value">Spec / Portfolio Demo</span>
+        </div>
+      </div>
+
+      <!-- HONEST SPEC NOTICE -->
+      <div class="spec-notice">
+        <p>
+          <strong>Transparency note:</strong> Kgosi Kitchen is a spec project —
+          a demo site built to demonstrate what a real Gaborone home kitchen
+          business could achieve with a proper web presence. The design decisions,
+          copywriting, and funnel structure are all real and intentional. Results
+          are projected based on the design goals, not measured from a live client.
+        </p>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- RESULT STATS STRIP -->
+  <div class="result-strip">
+    <div class="container--wide">
+      <div class="result-stat">
+        <div class="stat-number">0→1</div>
+        <div class="stat-label">Web presence built<br>from nothing</div>
+      </div>
+      <div class="result-stat">
+        <div class="stat-number">1 day</div>
+        <div class="stat-label">From blank file<br>to live site</div>
+      </div>
+      <div class="result-stat">
+        <div class="stat-number">6 CTAs</div>
+        <div class="stat-label">WhatsApp touchpoints<br>throughout the page</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SECTION 1: THE BUSINESS -->
+  <section class="cs-section">
+    <div class="container">
+      <div class="section-number">01</div>
+      <div class="section-label">The Business</div>
+      <h2 class="section-title">A Gaborone home kitchen<br>with a Facebook presence<br>and a conversion problem.</h2>
+
+      <p class="cs-body">
+        Kgosi Kitchen is a fictional but realistic representation of a very real
+        type of business in Botswana: a home-based food business that makes
+        genuinely excellent meals, has a loyal following on Facebook, and still
+        loses customers every day because there's no clear way to order, see
+        prices, or find information quickly.
+      </p>
+      <p class="cs-body">
+        This business type is everywhere in Gaborone — in Tlokweng, Mogoditshane,
+        Phakalane. They post food photos on Facebook, get comments saying
+        "yummy 😍" and "how much?", and then the customer never follows through
+        because getting information takes too many steps.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-cell">
+          <div class="info-cell-label">Industry</div>
+          <div class="info-cell-value">Home Kitchen / Local Food Delivery</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">Primary niche</div>
+          <div class="info-cell-value">Authentic Botswana home-cooked meals</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">How they got customers</div>
+          <div class="info-cell-value">Facebook posts + word of mouth. DMs for every order.</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">Digital presence before</div>
+          <div class="info-cell-value">Facebook page only. No website. No structured menu. WhatsApp used informally.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 2: THE PROBLEM -->
+  <section class="cs-section cs-section--alt">
+    <div class="container">
+      <div class="section-number">02</div>
+      <div class="section-label">The Problem</div>
+      <h2 class="section-title">The food was great.<br>Finding it wasn't.</h2>
+
+      <p class="cs-body">
+        The problem wasn't the product — it was the path between "customer
+        sees a Facebook post" and "customer places an order." That path had
+        too many steps, too much friction, and no clear endpoint.
+      </p>
+
+      <div class="problem-blocks">
+
+        <div class="problem-block external">
+          <div class="problem-block-type">External — The surface problem</div>
+          <p>
+            Customers would find the kitchen on Facebook but couldn't find
+            the current menu, prices, or ordering instructions without
+            scrolling through weeks of posts. Every interested customer had
+            to send a DM just to find out what was available and how much it cost —
+            an extra step most people skip. The business was losing sales not
+            because of the food, but because of the friction.
+          </p>
+        </div>
+
+        <div class="problem-block internal">
+          <div class="problem-block-type">Internal — How it felt</div>
+          <p>
+            The owner relied on telling people "just DM me" or "check my
+            last post" — and knew it looked informal compared to competitors
+            with proper menus and booking systems. There was a quiet
+            embarrassment in knowing the food deserved more trust than the
+            presentation was creating. Every "how much?" DM was a reminder
+            that the business looked smaller than it was.
+          </p>
+        </div>
+
+        <div class="problem-block philosophical">
+          <div class="problem-block-type">Philosophical — Why this is wrong</div>
+          <p>
+            A business that wakes up every morning to cook fresh, honest food
+            for its community deserves to be found and trusted easily. The
+            effort going into the kitchen should be matched by the effort in how
+            the business presents itself. Batswana entrepreneurs who work this
+            hard shouldn't be losing customers to bigger brands simply because
+            those brands have a cleaner digital front door.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 3: THE SOLUTION -->
+  <section class="cs-section">
+    <div class="container">
+      <div class="section-number">03</div>
+      <div class="section-label">The Solution</div>
+      <h2 class="section-title">A single-page ordering funnel.<br>Built mobile-first.<br>WhatsApp at every step.</h2>
+
+      <p class="cs-body">
+        The goal wasn't to build a fancy website — it was to eliminate every
+        obstacle between a potential customer and a WhatsApp order message.
+        That meant one page, clear information, fast loading, and a WhatsApp
+        button that's never more than one scroll away.
+      </p>
+
+      <div class="decision-list">
+
+        <div class="decision">
+          <div class="decision-icon">🗂️</div>
+          <div class="decision-text">
+            <h4>Single-page funnel structure</h4>
+            <p>
+              Instead of a multi-page website, I built one long page that walks
+              the customer through a decision journey: <strong>who this is →
+              what they sell → how to order → why trust them → one final push to act.</strong>
+              This mirrors how people already scroll on Facebook — but with a
+              clear endpoint instead of an endless feed.
+            </p>
+          </div>
+        </div>
+
+        <div class="decision">
+          <div class="decision-icon">📋</div>
+          <div class="decision-text">
+            <h4>Menu with per-item WhatsApp order buttons</h4>
+            <p>
+              Every menu item has its own "Order →" button that opens WhatsApp
+              with a pre-filled message naming the specific dish. This removes
+              the "what do I say when I message them?" hesitation that stops
+              customers from following through. The message is already written —
+              they just hit send.
+            </p>
+          </div>
+        </div>
+
+        <div class="decision">
+          <div class="decision-icon">🎨</div>
+          <div class="decision-text">
+            <h4>Warm terracotta creative direction</h4>
+            <p>
+              The colour palette (terracotta clay, warm cream, earthy tones) was
+              chosen to communicate <strong>home-cooked warmth, not corporate polish.</strong>
+              The Playfair Display serif font signals tradition and authenticity.
+              Both decisions were intentional: this food has history behind it,
+              and the design should feel that way.
+            </p>
+          </div>
+        </div>
+
+        <div class="decision">
+          <div class="decision-icon">✍️</div>
+          <div class="decision-text">
+            <h4>StoryBrand copywriting — customer as hero</h4>
+            <p>
+              The headline isn't "Welcome to Kgosi Kitchen" — it's
+              <strong>"Real Food, Real Flavour, Ready Today."</strong> Every
+              section was written from the customer's perspective: what they
+              want, what they feel, what they need to know. The About section
+              doesn't list achievements — it tells the origin story in two
+              paragraphs. The CTA doesn't say "Contact Us" — it says
+              "Hungry? Let's fix that."
+            </p>
+          </div>
+        </div>
+
+        <div class="decision">
+          <div class="decision-icon">⚡</div>
+          <div class="decision-text">
+            <h4>Scarcity and urgency without being pushy</h4>
+            <p>
+              The "Order Deadline" block (10am for lunch, 2pm for dinner) and
+              "limited portions" language create urgency that is <strong>honest and
+              realistic</strong> for a home kitchen. It's not fake scarcity — home
+              kitchens genuinely cook limited batches. Stating it clearly
+              pushes the customer to decide now rather than "later."
+            </p>
+          </div>
+        </div>
+
+        <div class="decision">
+          <div class="decision-icon">📱</div>
+          <div class="decision-text">
+            <h4>Mobile-first build, zero external dependencies</h4>
+            <p>
+              The entire site is a single HTML file with embedded CSS. No
+              JavaScript frameworks, no external libraries, no build tools.
+              It loads in under 1 second on a 3G connection — relevant
+              in Botswana where many users are on mobile data bundles.
+              The WhatsApp integration requires no API — just a
+              <code style="font-size:12px;background:#f0e8d8;padding:2px 6px;border-radius:2px;">wa.me</code>
+              URL with a pre-filled message parameter.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 32px;">
+        <div class="info-cell-label" style="margin-bottom:10px;">Tech stack</div>
+        <div class="tech-pills">
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3 (Variables)</span>
+          <span class="pill">Vanilla JS (minimal)</span>
+          <span class="pill">Google Fonts (free)</span>
+          <span class="pill">Netlify (free hosting)</span>
+          <span class="pill">WhatsApp wa.me links</span>
+          <span class="pill">No frameworks</span>
+          <span class="pill">No monthly fees</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 4: THE RESULT -->
+  <section class="cs-section cs-section--alt">
+    <div class="container">
+      <div class="section-number">04</div>
+      <div class="section-label">The Result</div>
+      <h2 class="section-title">What this site is<br>designed to achieve.</h2>
+
+      <p class="cs-body">
+        This is a spec project, so I'm documenting the <strong>designed outcomes</strong> —
+        the specific results this funnel is built to produce when a real
+        home kitchen business deploys it. These are not fabricated — they are
+        the measurable goals behind every design and copy decision made.
+      </p>
+
+      <div class="result-blocks">
+
+        <div class="result-block">
+          <div class="result-type">Designed<br>Outcome</div>
+          <div class="result-content">
+            Customers arrive on the site already knowing the menu and prices —
+            so their first WhatsApp message is <strong>"I'd like to order the seswaa please"</strong>
+            instead of <strong>"Hi, what do you have?"</strong> This alone cuts the
+            back-and-forth in half and lets the owner spend less time answering
+            basic questions.
+          </div>
+        </div>
+
+        <div class="result-block">
+          <div class="result-type">Behavioural<br>Goal</div>
+          <div class="result-content">
+            The pre-filled WhatsApp message on each menu item button means
+            customers are <strong>guided to self-qualify their order</strong> before
+            messaging. The owner receives fewer vague "how much?" messages
+            and more specific, ready-to-confirm orders.
+          </div>
+        </div>
+
+        <div class="result-block">
+          <div class="result-type">Trust<br>Goal</div>
+          <div class="result-content">
+            A business that previously looked like a Facebook side hustle now
+            has a professional web presence with its own domain. This matters
+            most for <strong>new customers who find them through Google or a shared link</strong>
+            and don't yet have the social proof of a personal recommendation.
+          </div>
+        </div>
+
+        <div class="result-block">
+          <div class="result-type">SEO<br>Goal</div>
+          <div class="result-content">
+            With proper meta tags, a descriptive page title, and location
+            keywords ("Gaborone", "home-cooked meals", "seswaa"), the site
+            is <strong>indexable by Google from day one.</strong> A Facebook page is not.
+            Over time, search visibility compounds — the business gets found
+            by people who aren't already followers.
+          </div>
+        </div>
+
+        <div class="result-block">
+          <div class="result-type">Business<br>Model</div>
+          <div class="result-content">
+            The client pays once for the build. Hosting is free on Netlify.
+            A custom domain costs approximately <strong>P120/year.</strong> There are
+            no monthly platform fees, no subscription, and no lock-in.
+            The client owns the files outright — this is the core value
+            proposition of the HTML/CSS approach over Framer or Webflow.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 5: THE TESTIMONIAL -->
+  <section class="cs-section">
+    <div class="container">
+      <div class="section-number">05</div>
+      <div class="section-label">Builder's Note</div>
+      <h2 class="section-title">Why I built this.</h2>
+
+      <p class="cs-body">
+        This project started with a simple observation: some of the best food
+        in Gaborone is sold by people who never get credit for it online,
+        because "online" for them means a Facebook page where the menu is
+        buried three weeks back in the feed.
+      </p>
+      <p class="cs-body">
+        I built Kgosi Kitchen to demonstrate that a home kitchen business
+        doesn't need Shopify, doesn't need a developer, and doesn't need to
+        pay P500/month for a website platform. They need one clean page,
+        one clear menu, and one WhatsApp button that works every time.
+      </p>
+
+      <div class="testimonial-block">
+        <p class="testimonial-quote">
+          "This project was built to prove a specific point: a Gaborone food
+          business with a Facebook presence and a WhatsApp number already has
+          everything they need to convert customers — they just need a front
+          door that's worthy of the food they're making. The site took one day
+          to build. The domain would cost P120 a year. There is no reason a
+          business like this should be losing customers to friction."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">T</div>
+          <div>
+            <div class="author-name">Tshiamo Sebate</div>
+            <div class="author-role">Founder, TWS Digital · Gaborone</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSONS LEARNED -->
+      <div style="margin-top: 40px;">
+        <div class="section-label">Key Takeaways from This Build</div>
+        <div class="takeaways">
+          <div class="takeaway">
+            <div class="takeaway-check">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p><strong>The WhatsApp integration is zero-cost and zero-code.</strong> A <code style="font-size:12px;background:#f0e8d8;padding:1px 5px;border-radius:2px;">wa.me</code> link with a <code style="font-size:12px;background:#f0e8d8;padding:1px 5px;border-radius:2px;">?text=</code> parameter is the only integration a Botswana SME needs. No API, no chatbot, no monthly fee.</p>
+          </div>
+          <div class="takeaway">
+            <div class="takeaway-check">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p><strong>CSS variables make rebranding fast.</strong> The entire visual identity lives in 6 variables at the top of the stylesheet. Rebranding for a real client takes 10 minutes, not a full redesign.</p>
+          </div>
+          <div class="takeaway">
+            <div class="takeaway-check">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p><strong>Copywriting takes longer than code.</strong> The decisions about what to say — the headline, the menu descriptions, the CTA — took 2x longer than the actual HTML/CSS build. This is where the real value sits.</p>
+          </div>
+          <div class="takeaway">
+            <div class="takeaway-check">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p><strong>Scarcity should be honest.</strong> "Limited portions daily" is a real constraint for a home kitchen — stating it creates urgency without manipulation. Honest constraints convert better than fake countdowns.</p>
+          </div>
+          <div class="takeaway">
+            <div class="takeaway-check">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p><strong>This stack scales to any food/service niche.</strong> The same HTML template, recoloured and rewritten, becomes a salon, a guesthouse, a catering business. The structure is the product — the content changes.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER CTA -->
+  <div class="case-footer">
+    <h2>Does your business look<br>like this on the internet?</h2>
+    <p>If you're running a food business, salon, or guesthouse in Gaborone and losing customers to a messy Facebook page — this is what a fix looks like.</p>
+    <a
+      href="https://wa.me/26771234567?text=Hi%20TWS%20Digital%2C%20I%20saw%20your%20Kgosi%20Kitchen%20case%20study%20and%20I%27d%20like%20to%20talk%20about%20my%20business."
+      class="btn btn-white"
+      target="_blank"
+      rel="noopener"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#2D5016"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Talk to TWS Digital on WhatsApp
+    </a>
+  </div>
+
+</body>
+</html>
